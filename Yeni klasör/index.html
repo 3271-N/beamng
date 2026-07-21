@@ -3,215 +3,363 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BeamNG Mod Merkezi | Profesyonel Mod Arşivi</title>
+    <title>GameVault | Oyun İndirme Portalı</title>
+    
     <style>
-        /* Genel Stil Ayarları */
-        :root {
-            --primary-color: #ff6600; /* BeamNG Turuncusu */
-            --bg-dark: #121212;
-            --card-bg: #1e1e1e;
-            --text-color: #e0e0e0;
+        /* ==================== 1. GENEL AYARLAR VE TASARIM ==================== */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
         }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-color);
-            margin: 0;
-            line-height: 1.6;
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #121212; /* Koyu oyuncu teması */
+            color: #ffffff; 
         }
 
-        /* Navigasyon Barı */
-        nav {
-            background-color: #000;
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
+        /* Üst Menü (Navbar) */
+        nav { 
+            display: flex; 
+            justify-content: space-between; 
             align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 2px solid var(--primary-color);
+            padding: 1.5rem 3rem; 
+            background-color: #1e1e1e; 
+            border-bottom: 2px solid #e50914; /* Kırmızı vurgu */
         }
 
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary-color);
-            text-transform: uppercase;
+        .logo { 
+            font-size: 1.8rem; 
+            font-weight: bold; 
+            color: #e50914; 
+            letter-spacing: 2px; 
         }
 
-        .nav-links {
-            list-style: none;
-            display: flex;
+        nav ul { 
+            list-style: none; 
+            display: flex; 
+            gap: 1.5rem; 
         }
 
-        .nav-links li {
-            margin-left: 20px;
+        nav a { 
+            color: #b3b3b3; 
+            text-decoration: none; 
+            padding: 0.5rem 1rem; 
+            border-radius: 4px;
+            transition: all 0.3s ease; 
         }
 
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            transition: 0.3s;
+        nav a:hover, nav a.active { 
+            color: #fff; 
+            background-color: #e50914; 
         }
 
-        .nav-links a:hover {
-            color: var(--primary-color);
+        /* Ana İçerik Alanı */
+        main { 
+            padding: 3rem; 
+            max-width: 1200px; 
+            margin: 0 auto; 
         }
 
-        /* Hero Bölümü */
-        .hero {
-            height: 400px;
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1511919884226-fd3cad34687c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
-            background-size: cover;
-            background-position: center;
+        h1 { 
+            margin-bottom: 1rem; 
+            color: #e50914; 
+        }
+
+        p { 
+            color: #cccccc; 
+            line-height: 1.6; 
+        }
+
+        /* ==================== 2. SAYFA GEÇİŞ ANİMASYONLARI ==================== */
+        .page { 
+            display: none; /* Pasif sayfaları gizle */
+        }
+
+        .page.active { 
+            display: block; /* Aktif sayfayı göster */
+            animation: fadeSlideUp 0.5s forwards ease-out; 
+        }
+
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==================== 3. OYUN KARTLARI DÜZENİ ==================== */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .game-card {
+            background-color: #1e1e1e;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #2a2a2a;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
         }
 
-        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
-
-        /* Mod Sekmeleri */
-        .container {
-            padding: 40px 5%;
+        .game-card:hover {
+            transform: translateY(-8px);
+            border-color: #e50914;
+            box-shadow: 0 10px 25px rgba(229, 9, 20, 0.25);
         }
 
-        .tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 30px;
-            border-bottom: 1px solid #333;
-            padding-bottom: 10px;
-        }
-
-        .tab-btn {
-            background: none;
-            border: none;
-            color: white;
-            padding: 10px 20px;
-            cursor: pointer;
-            font-size: 1rem;
-            border-radius: 5px;
-        }
-
-        .tab-btn.active {
-            background-color: var(--primary-color);
-        }
-
-        /* Mod Kartları (Grid Sistemi) */
-        .mod-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 25px;
-        }
-
-        .mod-card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            overflow: hidden;
-            transition: transform 0.3s;
-            border: 1px solid #333;
-        }
-
-        .mod-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--primary-color);
-        }
-
-        .mod-img {
+        .card-banner {
+            position: relative;
             width: 100%;
             height: 180px;
-            background-color: #333;
+            background-color: #2a2a2a;
+        }
+
+        .card-banner img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
         }
 
-        .mod-info {
-            padding: 20px;
+        .badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: rgba(0, 0, 0, 0.85);
+            color: #e50914;
+            font-weight: bold;
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid #e50914;
         }
 
-        .mod-info h3 { margin: 0 0 10px 0; }
+        .card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .category {
+            font-size: 0.75rem;
+            color: #e50914;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 0.4rem;
+        }
+
+        .card-body h2 {
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .description {
+            font-size: 0.85rem;
+            color: #aaaaaa;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Sistem Gereksinimleri Kutusu */
+        .sys-req {
+            background-color: #141414;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            border-left: 3px solid #e50914;
+            margin-bottom: 1.5rem;
+        }
+
+        .sys-req h4 {
+            font-size: 0.8rem;
+            color: #ffffff;
+            margin-bottom: 0.4rem;
+        }
+
+        .sys-req ul {
+            list-style: none;
+            font-size: 0.75rem;
+            color: #b3b3b3;
+        }
+
+        .sys-req li {
+            margin-bottom: 0.2rem;
+        }
+
+        .sys-req strong {
+            color: #dddddd;
+        }
+
+        /* Butonlar */
+        .card-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+        }
 
         .btn-download {
-            display: inline-block;
-            background-color: var(--primary-color);
-            color: white;
-            padding: 8px 15px;
+            flex: 1;
+            text-align: center;
+            background-color: #e50914;
+            color: #ffffff;
             text-decoration: none;
-            border-radius: 5px;
-            margin-top: 10px;
+            padding: 0.7rem 1rem;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background 0.3s ease, transform 0.2s ease;
         }
 
-        /* Footer */
-        footer {
-            background: #000;
-            text-align: center;
-            padding: 40px;
-            margin-top: 50px;
+        .btn-download:hover {
+            background-color: #ff0f1a;
+            transform: scale(1.02);
+        }
+
+        .vt-link {
+            font-size: 0.75rem;
+            color: #888888;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .vt-link:hover {
+            color: #28a745;
         }
     </style>
 </head>
 <body>
 
+    <!-- Üst Menü -->
     <nav>
-        <div class="logo">BEAMNG MOD HUB</div>
+        <div class="logo">GameVault</div>
         <ul class="nav-links">
-            <li><a href="#">Anasayfa</a></li>
-            <li><a href="#arabalar">Arabalar</a></li>
-            <li><a href="#haritalar">Haritalar</a></li>
-            <li><a href="#egitimler">Kurulum</a></li>
+            <li><a href="#" data-target="home" class="nav-link active">Ana Sayfa</a></li>
+            <li><a href="#" data-target="games" class="nav-link">Oyunlar</a></li>
+            <li><a href="#" data-target="contact" class="nav-link">İletişim</a></li>
         </ul>
     </nav>
 
-    <header class="hero">
-        <h1>Sınırları Zorlayan Modlar</h1>
-        <p>En gerçekçi araçlar ve haritalar tek bir çatı altında.</p>
-    </header>
+    <!-- Ana İçerik Alanı -->
+    <main id="content">
 
-    <main class="container">
-        <div class="tabs">
-            <button class="tab-btn active">Tümü</button>
-            <button class="tab-btn">Araçlar</button>
-            <button class="tab-btn">Haritalar</button>
-            <button class="tab-btn">UI Modları</button>
-        </div>
+        <!-- ANA SAYFA BÖLÜMÜ -->
+        <section id="home" class="page active">
+            <h1>Hoş Geldin Oyuncu!</h1>
+            <p>En iyi bağımsız oyunlar ve güncel modlar burada. Oynamak istediğin oyunu seç ve maceraya başla.</p>
+        </section>
 
-        <div class="mod-grid">
-            <div class="mod-card">
-                <img src="https://via.placeholder.com/400x200" alt="Mod" class="mod-img">
-                <div class="mod-info">
-                    <h3>Ultra Realist Süspansiyon</h3>
-                    <p>Off-road araçları için optimize edilmiş yeni fizik motoru bileşeni.</p>
-                    <a href="#" class="btn-download">Modu İndir (.zip)</a>
+        <!-- OYUNLAR BÖLÜMÜ -->
+        <section id="games" class="page">
+            <h1>Oyun Kütüphanesi</h1>
+
+            <div class="game-grid">
+                
+                <!-- OYUN KARTI 1 -->
+                <div class="game-card">
+                    <div class="card-banner">
+                        <img src="https://picsum.photos/400/220?random=1" alt="Oyun Görseli">
+                        <span class="badge">15.2 GB</span>
+                    </div>
+                    <div class="card-body">
+                        <span class="category">Aksiyon / Açık Dünya</span>
+                        <h2>Cyber Quest 2077</h2>
+                        <p class="description">Geleceğin siber şehrinde hayatta kalma mücadelesi veren aksiyon dolu bir macera oyunu.</p>
+                        
+                        <div class="sys-req">
+                            <h4>Minimum Sistem Gereksinimleri:</h4>
+                            <ul>
+                                <li><strong>İşletim Sistemi:</strong> Windows 10 (64-bit)</li>
+                                <li><strong>İşlemci:</strong> Intel Core i5-4460 / AMD FX-6300</li>
+                                <li><strong>Bellek:</strong> 8 GB RAM</li>
+                                <li><strong>Ekran Kartı:</strong> NVIDIA GTX 960 (2 GB)</li>
+                            </ul>
+                        </div>
+
+                        <div class="card-footer">
+                            <a href="https://drive.google.com" target="_blank" class="btn-download">💾 Oyunu İndir</a>
+                            <a href="https://virustotal.com" target="_blank" class="vt-link">🛡️ Virüs Taraması</a>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <div class="mod-card">
-                <img src="https://via.placeholder.com/400x200" alt="Mod" class="mod-img">
-                <div class="mod-info">
-                    <h3>İstanbul Otoban Haritası</h3>
-                    <p>Gerçekçi tabelalar ve yüksek hız denemeleri için uzun yollar.</p>
-                    <a href="#" class="btn-download">Modu İndir (.zip)</a>
-                </div>
-            </div>
+                <!-- OYUN KARTI 2 -->
+                <div class="game-card">
+                    <div class="card-banner">
+                        <img src="https://picsum.photos/400/220?random=2" alt="Oyun Görseli">
+                        <span class="badge">3.8 GB</span>
+                    </div>
+                    <div class="card-body">
+                        <span class="category">Yarış / Simülasyon</span>
+                        <h2>Speed Horizon Drift</h2>
+                        <p class="description">Gerçekçi araç fizikleri ve modifiye seçenekleriyle dolu sürükleyici yarış simülasyonu.</p>
+                        
+                        <div class="sys-req">
+                            <h4>Minimum Sistem Gereksinimleri:</h4>
+                            <ul>
+                                <li><strong>İşletim Sistemi:</strong> Windows 7 / 8.1 / 10</li>
+                                <li><strong>İşlemci:</strong> Intel Core i3-2100 / AMD FX-4100</li>
+                                <li><strong>Bellek:</strong> 4 GB RAM</li>
+                                <li><strong>Ekran Kartı:</strong> NVIDIA GT 730 / AMD HD 6570</li>
+                            </ul>
+                        </div>
 
-            <div class="mod-card">
-                <img src="https://via.placeholder.com/400x200" alt="Mod" class="mod-img">
-                <div class="mod-info">
-                    <h3>E36 Drift Spec</h3>
-                    <p>Tamamen kişiselleştirilebilir, JBeam ayarlı drift efsanesi.</p>
-                    <a href="#" class="btn-download">Modu İndir (.zip)</a>
+                        <div class="card-footer">
+                            <a href="https://drive.google.com" target="_blank" class="btn-download">💾 Oyunu İndir</a>
+                            <a href="https://virustotal.com" target="_blank" class="vt-link">🛡️ Virüs Taraması</a>
+                        </div>
+                    </div>
                 </div>
+
             </div>
-        </div>
+        </section>
+
+        <!-- İLETİŞİM BÖLÜMÜ -->
+        <section id="contact" class="page">
+            <h1>Bize Ulaşın</h1>
+            <p>Bozuk linkleri veya eklenmesini istediğin oyunları buradan bildirebilirsin.</p>
+        </section>
+
     </main>
 
-    <footer>
-        <p>&copy; 2026 BeamNG Mod Hub - Bu site bir hayran yapımıdır.</p>
-    </footer>
+    <!-- ==================== 4. SAYFA GEÇİŞ JAVASCRIPT KODU ==================== -->
+    <script>
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
 
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('data-target');
+
+                // Aktif menü butonunu değiştir
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+
+                // Sayfaları gizle ve animasyonları sıfırla
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                    page.style.animation = 'none';
+                    page.offsetHeight; // Reflow hilesi
+                    page.style.animation = null;
+                });
+
+                // Hedef sayfayı animasyonla aç
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+    </script>
 </body>
 </html>
